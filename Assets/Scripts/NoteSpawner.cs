@@ -3,6 +3,7 @@ using UnityEngine;
 public class NoteSpawner : MonoBehaviour
 {
     [SerializeField] private Note notePrefab;
+    [SerializeField] private JudgementManager judgementManager;
     [SerializeField] private Transform[] receptors = new Transform[4];
     [SerializeField, Min(0.01f)] private float spawnInterval = 0.5f;
     [SerializeField] private float spawnY = 5.5f;
@@ -24,10 +25,10 @@ public class NoteSpawner : MonoBehaviour
 
     private void Start()
     {
-        if (notePrefab == null || receptors == null || receptors.Length != 4
+        if (notePrefab == null || judgementManager == null || receptors == null || receptors.Length != 4
             || laneColors == null || laneColors.Length != 4)
         {
-            Debug.LogError("NoteSpawner에 Note 프리팹, Receptor 4개와 레인 색상 4개를 설정해주세요.", this);
+            Debug.LogError("NoteSpawner에 Note 프리팹, JudgementManager, Receptor 4개와 레인 색상 4개를 설정해주세요.", this);
             enabled = false;
             return;
         }
@@ -62,6 +63,7 @@ public class NoteSpawner : MonoBehaviour
         Transform receptor = receptors[laneIndex];
         Vector3 spawnPosition = new Vector3(receptor.position.x, spawnY, spawnZ);
         Note note = Instantiate(notePrefab, spawnPosition, receptor.rotation);
-        note.SetColor(laneColors[laneIndex]);
+        note.Initialize(laneIndex, laneColors[laneIndex]);
+        judgementManager.RegisterNote(note);
     }
 }

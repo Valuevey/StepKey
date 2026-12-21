@@ -4,9 +4,11 @@ using UnityEngine;
 public class Note : MonoBehaviour
 {
     [SerializeField, Min(0f)] private float noteSpeed = 6f;
-    [SerializeField] private float destroyY = -6f;
+    [SerializeField, Range(0, 3)] private int laneIndex;
 
     private SpriteRenderer noteRenderer;
+
+    public int LaneIndex => laneIndex;
 
     private void Awake()
     {
@@ -17,15 +19,11 @@ public class Note : MonoBehaviour
     {
         // 화살표가 어느 방향을 향해도 화면 아래쪽으로 이동한다.
         transform.position += Vector3.down * noteSpeed * Time.deltaTime;
-
-        if (transform.position.y < destroyY)
-        {
-            Destroy(gameObject);
-        }
     }
 
-    public void SetColor(Color color)
+    public void Initialize(int laneIndex, Color color)
     {
+        this.laneIndex = laneIndex;
         noteRenderer.color = color;
     }
 }

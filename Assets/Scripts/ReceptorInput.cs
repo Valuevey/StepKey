@@ -4,6 +4,7 @@ using UnityEngine.InputSystem;
 public class ReceptorInput : MonoBehaviour
 {
     [SerializeField] private SpriteRenderer[] receptors = new SpriteRenderer[4];
+    [SerializeField] private JudgementManager judgementManager;
     [SerializeField] private Color pressedColor = Color.white;
     [SerializeField, Min(0.01f)] private float pressedScale = 1.15f;
 
@@ -22,6 +23,13 @@ public class ReceptorInput : MonoBehaviour
 
     private void Awake()
     {
+        if (judgementManager == null)
+        {
+            Debug.LogError("ReceptorInput에 JudgementManager를 연결해주세요.", this);
+            enabled = false;
+            return;
+        }
+
         if (receptors == null || receptors.Length != ArrowKeys.Length)
         {
             Debug.LogError("ReceptorInput에 Receptor 4개를 순서대로 연결해주세요.", this);
@@ -63,6 +71,14 @@ public class ReceptorInput : MonoBehaviour
             receptors[i].transform.localScale = isPressed
                 ? originalScales[i] * pressedScale
                 : originalScales[i];
+
+            // 길게 누르는 동안에는 반복 판정하지 않고 새로 누른 순간만 전달한다.
+            bool wasPressed = keyboard != null
+                && (keyboard[ArrowKeys[i]].wasPressedThisFrame || keyboard[LetterKeys[i]].wasPressedThisFrame);
+            if (wasPressed)
+            {
+                judgementManager.JudgeLane(i);
+            }
         }
     }
 

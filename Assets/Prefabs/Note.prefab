@@ -106,4 +106,4 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Note
   noteSpeed: 6
-  destroyY: -6
+  laneIndex: 0

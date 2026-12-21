@@ -475,6 +475,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NoteSpawner
   notePrefab: {fileID: 8941396358919748262, guid: ef3762dc574955546911308c15a66c30, type: 3}
+  judgementManager: {fileID: 1153274460}
   receptors:
   - {fileID: 413141060}
   - {fileID: 1290809058}
@@ -992,8 +993,56 @@ MonoBehaviour:
   - {fileID: 1290809059}
   - {fileID: 637899033}
   - {fileID: 458839910}
+  judgementManager: {fileID: 1153274460}
   pressedColor: {r: 1, g: 1, b: 1, a: 1}
   pressedScale: 1.15
+--- !u!1 &1153274458
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1153274459}
+  - component: {fileID: 1153274460}
+  m_Layer: 0
+  m_Name: JudgementManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1153274459
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1153274458}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1153274460
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1153274458}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fdb31ff6baafaec45855a8f09401be7e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::JudgementManager
+  judgementY: -3.5
+  perfectRange: 0.35
+  goodRange: 0.8
 --- !u!1 &1290809057
 GameObject:
   m_ObjectHideFlags: 0
@@ -1328,3 +1377,4 @@ SceneRoots:
   - {fileID: 458839909}
   - {fileID: 520864567}
   - {fileID: 1090946872}
+  - {fileID: 1153274459}

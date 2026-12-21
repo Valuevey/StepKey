@@ -42,7 +42,8 @@
 
 | 파일 | 역할 |
 |---|---|
-| [Assets/Scripts/Note.cs](Assets/Scripts/Note.cs) | 노트의 낙하·화면 아래 삭제와 표시 색상 적용을 담당한다. |
-| [Assets/Scripts/NoteSpawner.cs](Assets/Scripts/NoteSpawner.cs) | 일정 간격으로 랜덤 레인에 방향과 색상을 지정한 노트를 생성한다. |
-| [Assets/Scripts/ReceptorInput.cs](Assets/Scripts/ReceptorInput.cs) | Input System 키 상태에 따라 판정 틀의 색상·크기를 변경하고 복원한다. |
+| [Assets/Scripts/Note.cs](Assets/Scripts/Note.cs) | 노트의 낙하와 레인 번호·표시 색상 초기화를 담당한다. |
+| [Assets/Scripts/NoteSpawner.cs](Assets/Scripts/NoteSpawner.cs) | 랜덤 레인의 노트를 초기화·생성하고 판정 관리자에 등록한다. |
+| [Assets/Scripts/ReceptorInput.cs](Assets/Scripts/ReceptorInput.cs) | 키 상태에 따른 판정 틀 반응과 키를 누른 순간의 레인 판정 요청을 담당한다. |
+| [Assets/Scripts/JudgementManager.cs](Assets/Scripts/JudgementManager.cs) | 노트를 추적하고 거리 기반 Perfect·Good·Miss 판정과 삭제를 담당한다. |
 
