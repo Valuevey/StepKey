@@ -3,11 +3,21 @@ using UnityEngine;
 
 public class JudgementManager : MonoBehaviour
 {
+    [SerializeField] private ScoreManager scoreManager;
     [SerializeField] private float judgementY = -3.5f;
     [SerializeField, Min(0f)] private float perfectRange = 0.35f;
     [SerializeField, Min(0f)] private float goodRange = 0.8f;
 
     private readonly List<Note> activeNotes = new List<Note>();
+
+    private void Start()
+    {
+        if (scoreManager == null)
+        {
+            Debug.LogError("JudgementManager에 ScoreManager를 연결해주세요.", this);
+            enabled = false;
+        }
+    }
 
     private void OnValidate()
     {
@@ -80,6 +90,7 @@ public class JudgementManager : MonoBehaviour
         // Destroy는 프레임 끝에 완료되므로 목록에서 먼저 빼 중복 판정을 막는다.
         activeNotes.RemoveAt(index);
         Debug.Log(result);
+        scoreManager.ApplyJudgement(result);
         Destroy(note.gameObject);
     }
 }
