@@ -42,4 +42,6 @@
 
 | 파일 | 역할 |
 |---|---|
+| [Assets/Scripts/Note.cs](Assets/Scripts/Note.cs) | 노트의 낙하·화면 아래 삭제와 표시 색상 적용을 담당한다. |
+| [Assets/Scripts/NoteSpawner.cs](Assets/Scripts/NoteSpawner.cs) | 일정 간격으로 랜덤 레인에 방향과 색상을 지정한 노트를 생성한다. |
 

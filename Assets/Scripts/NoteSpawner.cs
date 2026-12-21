@@ -1,0 +1,67 @@
+using UnityEngine;
+
+public class NoteSpawner : MonoBehaviour
+{
+    [SerializeField] private Note notePrefab;
+    [SerializeField] private Transform[] receptors = new Transform[4];
+    [SerializeField, Min(0.01f)] private float spawnInterval = 0.5f;
+    [SerializeField] private float spawnY = 5.5f;
+    [SerializeField] private float spawnZ = 0f;
+    [SerializeField] private Color[] laneColors =
+    {
+        new Color(1f, 0.35f, 0.65f, 1f),
+        new Color(0.3f, 0.85f, 1f, 1f),
+        new Color(1f, 0.9f, 0.25f, 1f),
+        new Color(0.6f, 1f, 0.3f, 1f)
+    };
+
+    private float elapsedTime;
+
+    private void OnEnable()
+    {
+        elapsedTime = 0f;
+    }
+
+    private void Start()
+    {
+        if (notePrefab == null || receptors == null || receptors.Length != 4
+            || laneColors == null || laneColors.Length != 4)
+        {
+            Debug.LogError("NoteSpawner에 Note 프리팹, Receptor 4개와 레인 색상 4개를 설정해주세요.", this);
+            enabled = false;
+            return;
+        }
+
+        foreach (Transform receptor in receptors)
+        {
+            if (receptor == null)
+            {
+                Debug.LogError("NoteSpawner의 Receptor 연결이 비어 있습니다.", this);
+                enabled = false;
+                return;
+            }
+        }
+    }
+
+    private void Update()
+    {
+        elapsedTime += Time.deltaTime;
+        float interval = Mathf.Max(0.01f, spawnInterval);
+
+        if (elapsedTime >= interval)
+        {
+            elapsedTime -= interval;
+            SpawnNote();
+        }
+    }
+
+    private void SpawnNote()
+    {
+        // 정수 Random.Range의 마지막 값은 포함되지 않아 0~3이 선택된다.
+        int laneIndex = Random.Range(0, receptors.Length);
+        Transform receptor = receptors[laneIndex];
+        Vector3 spawnPosition = new Vector3(receptor.position.x, spawnY, spawnZ);
+        Note note = Instantiate(notePrefab, spawnPosition, receptor.rotation);
+        note.SetColor(laneColors[laneIndex]);
+    }
+}
