@@ -1831,6 +1831,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::JudgementManager
   scoreManager: {fileID: 2110707701}
+  hitEffectPrefab: {fileID: 301548281646546276, guid: 6c54948dbce60ad45a527266eed8246e, type: 3}
+  receptors:
+  - {fileID: 413141061}
+  - {fileID: 1290809059}
+  - {fileID: 637899033}
+  - {fileID: 458839910}
+  - {fileID: 894349879}
+  hitEffectZ: -0.2
   judgementY: -3.5
   perfectRange: 0.35
   goodRange: 0.8

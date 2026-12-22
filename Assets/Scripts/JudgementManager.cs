@@ -4,6 +4,9 @@ using UnityEngine;
 public class JudgementManager : MonoBehaviour
 {
     [SerializeField] private ScoreManager scoreManager;
+    [SerializeField] private HitEffect hitEffectPrefab;
+    [SerializeField] private SpriteRenderer[] receptors = new SpriteRenderer[5];
+    [SerializeField] private float hitEffectZ = -0.2f;
     [SerializeField] private float judgementY = -3.5f;
     [SerializeField, Min(0f)] private float perfectRange = 0.35f;
     [SerializeField, Min(0f)] private float goodRange = 0.8f;
@@ -87,10 +90,34 @@ public class JudgementManager : MonoBehaviour
     private void ResolveNote(int index, string result)
     {
         Note note = activeNotes[index];
+        int laneIndex = note.LaneIndex;
         // Destroy는 프레임 끝에 완료되므로 목록에서 먼저 빼 중복 판정을 막는다.
         activeNotes.RemoveAt(index);
         Debug.Log(result);
         scoreManager.ApplyJudgement(result);
         Destroy(note.gameObject);
+
+        ShowHitEffect(laneIndex, result);
+    }
+
+    private void ShowHitEffect(int laneIndex, string result)
+    {
+        bool isPerfect = result == "Perfect";
+        if (!isPerfect && result != "Good")
+        {
+            return;
+        }
+
+        if (hitEffectPrefab == null || receptors == null
+            || laneIndex < 0 || laneIndex >= receptors.Length || receptors[laneIndex] == null)
+        {
+            return;
+        }
+
+        SpriteRenderer receptor = receptors[laneIndex];
+        Vector3 position = receptor.transform.position;
+        position.z = hitEffectZ;
+        HitEffect effect = Instantiate(hitEffectPrefab, position, receptor.transform.rotation);
+        effect.Initialize(receptor.sprite, isPerfect);
     }
 }
