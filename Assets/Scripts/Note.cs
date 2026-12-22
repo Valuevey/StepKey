@@ -4,7 +4,7 @@ using UnityEngine;
 public class Note : MonoBehaviour
 {
     [SerializeField, Min(0f)] private float noteSpeed = 6f;
-    [SerializeField, Range(0, 3)] private int laneIndex;
+    [SerializeField, Range(0, 4)] private int laneIndex;
 
     private SpriteRenderer noteRenderer;
 
@@ -21,9 +21,10 @@ public class Note : MonoBehaviour
         transform.position += Vector3.down * noteSpeed * Time.deltaTime;
     }
 
-    public void Initialize(int laneIndex, Color color)
+    public void Initialize(int laneIndex, Color color, Sprite sprite)
     {
         this.laneIndex = laneIndex;
         noteRenderer.color = color;
+        noteRenderer.sprite = sprite;
     }
 }

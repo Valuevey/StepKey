@@ -3,19 +3,19 @@ using UnityEngine.InputSystem;
 
 public class ReceptorInput : MonoBehaviour
 {
-    [SerializeField] private SpriteRenderer[] receptors = new SpriteRenderer[4];
+    [SerializeField] private SpriteRenderer[] receptors = new SpriteRenderer[5];
     [SerializeField] private JudgementManager judgementManager;
     [SerializeField] private Color pressedColor = Color.white;
     [SerializeField, Min(0.01f)] private float pressedScale = 1.15f;
 
-    private static readonly Key[] ArrowKeys =
+    private static readonly Key[] PrimaryKeys =
     {
-        Key.LeftArrow, Key.DownArrow, Key.UpArrow, Key.RightArrow
+        Key.LeftArrow, Key.DownArrow, Key.Space, Key.UpArrow, Key.RightArrow
     };
 
-    private static readonly Key[] LetterKeys =
+    private static readonly Key[] AlternateKeys =
     {
-        Key.A, Key.S, Key.W, Key.D
+        Key.A, Key.S, Key.Space, Key.W, Key.D
     };
 
     private Color[] originalColors;
@@ -30,9 +30,9 @@ public class ReceptorInput : MonoBehaviour
             return;
         }
 
-        if (receptors == null || receptors.Length != ArrowKeys.Length)
+        if (receptors == null || receptors.Length != PrimaryKeys.Length)
         {
-            Debug.LogError("ReceptorInput에 Receptor 4개를 순서대로 연결해주세요.", this);
+            Debug.LogError("ReceptorInput에 Receptor 5개를 순서대로 연결해주세요.", this);
             enabled = false;
             return;
         }
@@ -64,9 +64,9 @@ public class ReceptorInput : MonoBehaviour
 
         for (int i = 0; i < receptors.Length; i++)
         {
-            // 같은 레인의 두 키 중 하나라도 누르고 있으면 반응을 유지한다.
+            // 레인에 연결된 키 중 하나라도 누르면 반응한다. 중앙은 Space만 사용한다.
             bool isPressed = keyboard != null
-                && (keyboard[ArrowKeys[i]].isPressed || keyboard[LetterKeys[i]].isPressed);
+                && (keyboard[PrimaryKeys[i]].isPressed || keyboard[AlternateKeys[i]].isPressed);
             receptors[i].color = isPressed ? pressedColor : originalColors[i];
             receptors[i].transform.localScale = isPressed
                 ? originalScales[i] * pressedScale
@@ -74,7 +74,7 @@ public class ReceptorInput : MonoBehaviour
 
             // 길게 누르는 동안에는 반복 판정하지 않고 새로 누른 순간만 전달한다.
             bool wasPressed = keyboard != null
-                && (keyboard[ArrowKeys[i]].wasPressedThisFrame || keyboard[LetterKeys[i]].wasPressedThisFrame);
+                && (keyboard[PrimaryKeys[i]].wasPressedThisFrame || keyboard[AlternateKeys[i]].wasPressedThisFrame);
             if (wasPressed)
             {
                 judgementManager.JudgeLane(i);

@@ -42,9 +42,9 @@
 
 | 파일 | 역할 |
 |---|---|
-| [Assets/Scripts/Note.cs](Assets/Scripts/Note.cs) | 노트의 낙하와 레인 번호·표시 색상 초기화를 담당한다. |
-| [Assets/Scripts/NoteSpawner.cs](Assets/Scripts/NoteSpawner.cs) | 랜덤 레인의 노트를 초기화·생성하고 판정 관리자에 등록한다. |
-| [Assets/Scripts/ReceptorInput.cs](Assets/Scripts/ReceptorInput.cs) | 키 상태에 따른 판정 틀 반응과 키를 누른 순간의 레인 판정 요청을 담당한다. |
+| [Assets/Scripts/Note.cs](Assets/Scripts/Note.cs) | 노트의 낙하와 레인 번호·색상·Sprite 초기화를 담당한다. |
+| [Assets/Scripts/NoteSpawner.cs](Assets/Scripts/NoteSpawner.cs) | 5개 레인 중 랜덤 레인의 노트를 생성하고 판정 관리자에 등록한다. |
+| [Assets/Scripts/ReceptorInput.cs](Assets/Scripts/ReceptorInput.cs) | 방향키·WASD·Space의 5키 판정 틀 반응과 단발 판정 요청을 담당한다. |
 | [Assets/Scripts/JudgementManager.cs](Assets/Scripts/JudgementManager.cs) | 거리 기반 노트 판정·삭제를 수행하고 결과를 점수 관리자에 전달한다. |
 | [Assets/Scripts/ScoreManager.cs](Assets/Scripts/ScoreManager.cs) | 점수·콤보·판정 통계를 관리하고 정확도·등급 HUD와 판정·콤보 UI를 갱신한다. |
 
