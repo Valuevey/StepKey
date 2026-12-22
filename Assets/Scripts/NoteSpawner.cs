@@ -6,11 +6,15 @@ public class NoteSpawner : MonoBehaviour
     [SerializeField] private JudgementManager judgementManager;
     [SerializeField] private SpriteRenderer[] receptors = new SpriteRenderer[5];
     [SerializeField, Min(0.01f)] private float spawnInterval = 0.5f;
+    [SerializeField, Min(1)] private int totalNoteCount = 20;
     [SerializeField] private float spawnY = 5.5f;
     [SerializeField] private float spawnZ = 0f;
     [SerializeField] private Sprite[] laneSprites = new Sprite[5];
 
     private float elapsedTime;
+    private int spawnedNoteCount;
+
+    public int TotalNoteCount => Mathf.Max(1, totalNoteCount);
 
     private void OnEnable()
     {
@@ -40,6 +44,11 @@ public class NoteSpawner : MonoBehaviour
 
     private void Update()
     {
+        if (spawnedNoteCount >= TotalNoteCount)
+        {
+            return;
+        }
+
         elapsedTime += Time.deltaTime;
         float interval = Mathf.Max(0.01f, spawnInterval);
 
@@ -59,5 +68,6 @@ public class NoteSpawner : MonoBehaviour
         Note note = Instantiate(notePrefab, spawnPosition, receptor.rotation);
         note.Initialize(laneIndex, laneSprites[laneIndex]);
         judgementManager.RegisterNote(note);
+        spawnedNoteCount++;
     }
 }

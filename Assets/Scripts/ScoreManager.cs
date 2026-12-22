@@ -10,6 +10,10 @@ public class ScoreManager : MonoBehaviour
     [SerializeField] private UnityEngine.UI.Image accuracyGauge;
     [SerializeField] private TMP_Text judgementText;
     [SerializeField] private TMP_Text comboText;
+    [SerializeField] private NoteSpawner noteSpawner;
+    [SerializeField] private ReceptorInput receptorInput;
+    [SerializeField] private ResultScreen resultScreen;
+    [SerializeField, Min(0f)] private float resultDelay = 1f;
     [SerializeField, Min(0)] private int perfectScore = 100;
     [SerializeField, Min(0)] private int goodScore = 50;
     [SerializeField, Min(0f)] private float judgementDisplayTime = 0.5f;
@@ -26,7 +30,11 @@ public class ScoreManager : MonoBehaviour
     private int perfectCount;
     private int goodCount;
     private int missCount;
+    private int maxCombo;
     private float judgementRemainingTime;
+    private float resultRemainingTime;
+    private bool roundFinished;
+    private bool resultShown;
 
     public int Score => score;
     public int Combo => combo;
@@ -53,9 +61,10 @@ public class ScoreManager : MonoBehaviour
     private void Awake()
     {
         if (scoreValueText == null || rankText == null || accuracyGauge == null
-            || judgementText == null || comboText == null)
+            || judgementText == null || comboText == null || noteSpawner == null
+            || receptorInput == null || resultScreen == null)
         {
-            Debug.LogError("ScoreManager에 점수·등급·정확도 게이지와 판정·콤보 UI를 연결해주세요.", this);
+            Debug.LogError("ScoreManager의 HUD, NoteSpawner, ReceptorInput, ResultPanel 연결을 확인해주세요.", this);
             enabled = false;
             return;
         }
@@ -65,12 +74,25 @@ public class ScoreManager : MonoBehaviour
         perfectCount = 0;
         goodCount = 0;
         missCount = 0;
+        maxCombo = 0;
         UpdateHUD();
         judgementText.gameObject.SetActive(false);
+        resultScreen.gameObject.SetActive(false);
     }
 
     private void Update()
     {
+        if (roundFinished && !resultShown)
+        {
+            resultRemainingTime -= Time.unscaledDeltaTime;
+            if (resultRemainingTime <= 0f)
+            {
+                resultShown = true;
+                receptorInput.enabled = false;
+                resultScreen.Show(Rank, score, Accuracy, perfectCount, goodCount, missCount, maxCombo);
+            }
+        }
+
         if (!judgementText.gameObject.activeSelf)
         {
             return;
@@ -85,6 +107,11 @@ public class ScoreManager : MonoBehaviour
 
     public void ApplyJudgement(string result)
     {
+        if (!enabled || roundFinished)
+        {
+            return;
+        }
+
         switch (result)
         {
             case "Perfect":
@@ -108,11 +135,19 @@ public class ScoreManager : MonoBehaviour
                 return;
         }
 
+        maxCombo = Mathf.Max(maxCombo, combo);
         UpdateHUD();
         judgementText.text = result.ToUpperInvariant();
         judgementText.gameObject.SetActive(true);
         // 이전 타이머를 덮어써 가장 최근 판정부터 표시 시간을 다시 센다.
         judgementRemainingTime = judgementDisplayTime;
+
+        // 생성이 끝난 뒤에도 마지막 노트가 판정될 때까지 기다린다.
+        if (JudgedNoteCount >= noteSpawner.TotalNoteCount)
+        {
+            roundFinished = true;
+            resultRemainingTime = resultDelay;
+        }
     }
 
     private void UpdateHUD()
