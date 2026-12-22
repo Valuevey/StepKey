@@ -8,14 +8,7 @@ public class NoteSpawner : MonoBehaviour
     [SerializeField, Min(0.01f)] private float spawnInterval = 0.5f;
     [SerializeField] private float spawnY = 5.5f;
     [SerializeField] private float spawnZ = 0f;
-    [SerializeField] private Color[] laneColors =
-    {
-        new Color(1f, 0.35f, 0.65f, 1f),
-        new Color(0.3f, 0.85f, 1f, 1f),
-        new Color(1f, 0.9f, 0.25f, 1f),
-        new Color(0.6f, 1f, 0.3f, 1f),
-        new Color(0.75f, 0.5f, 1f, 1f)
-    };
+    [SerializeField] private Sprite[] laneSprites = new Sprite[5];
 
     private float elapsedTime;
 
@@ -27,18 +20,18 @@ public class NoteSpawner : MonoBehaviour
     private void Start()
     {
         if (notePrefab == null || judgementManager == null || receptors == null || receptors.Length != 5
-            || laneColors == null || laneColors.Length != receptors.Length)
+            || laneSprites == null || laneSprites.Length != receptors.Length)
         {
-            Debug.LogError("NoteSpawner에 Note 프리팹, JudgementManager, Receptor 5개와 레인 색상 5개를 설정해주세요.", this);
+            Debug.LogError("NoteSpawner에 Note 프리팹, JudgementManager, Receptor 5개와 노트 Sprite 5개를 연결해주세요.", this);
             enabled = false;
             return;
         }
 
-        foreach (SpriteRenderer receptor in receptors)
+        for (int i = 0; i < receptors.Length; i++)
         {
-            if (receptor == null || receptor.sprite == null)
+            if (receptors[i] == null || laneSprites[i] == null)
             {
-                Debug.LogError("NoteSpawner의 Receptor 또는 Sprite 연결이 비어 있습니다.", this);
+                Debug.LogError("NoteSpawner의 Receptor 또는 노트 Sprite 연결이 비어 있습니다.", this);
                 enabled = false;
                 return;
             }
@@ -64,8 +57,7 @@ public class NoteSpawner : MonoBehaviour
         Transform receptor = receptors[laneIndex].transform;
         Vector3 spawnPosition = new Vector3(receptor.position.x, spawnY, spawnZ);
         Note note = Instantiate(notePrefab, spawnPosition, receptor.rotation);
-        // 판정 틀의 이미지를 함께 복사해 중앙 레인에는 중앙 아이콘을 사용한다.
-        note.Initialize(laneIndex, laneColors[laneIndex], receptors[laneIndex].sprite);
+        note.Initialize(laneIndex, laneSprites[laneIndex]);
         judgementManager.RegisterNote(note);
     }
 }

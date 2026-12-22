@@ -143,10 +143,10 @@ MonoBehaviour:
   halo: {fileID: 2340310899167863369}
   sparks: {fileID: 7608242837689474202}
   effectDuration: 0.25
-  perfectColor: {r: 0.55, g: 0.9, b: 1, a: 1}
-  goodColor: {r: 1, g: 0.85, b: 0.15, a: 1}
-  perfectScale: 1.4
-  goodScale: 1
+  perfectColor: {r: 0.4117647, g: 0.9607843, b: 1, a: 1}
+  goodColor: {r: 1, g: 0.8666667, b: 0.14901961, a: 1}
+  perfectScale: 1.6
+  goodScale: 1.15
   startScale: 0.6
   endScale: 1.8
   haloScale: 1.2

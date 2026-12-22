@@ -21,10 +21,10 @@ public class Note : MonoBehaviour
         transform.position += Vector3.down * noteSpeed * Time.deltaTime;
     }
 
-    public void Initialize(int laneIndex, Color color, Sprite sprite)
+    public void Initialize(int laneIndex, Sprite sprite)
     {
         this.laneIndex = laneIndex;
-        noteRenderer.color = color;
+        noteRenderer.color = Color.white;
         noteRenderer.sprite = sprite;
     }
 }
