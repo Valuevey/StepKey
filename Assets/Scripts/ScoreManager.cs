@@ -13,6 +13,7 @@ public class ScoreManager : MonoBehaviour
     [SerializeField] private NoteSpawner noteSpawner;
     [SerializeField] private ReceptorInput receptorInput;
     [SerializeField] private ResultScreen resultScreen;
+    [SerializeField] private MusicManager musicManager;
     [SerializeField, Min(0f)] private float resultDelay = 1f;
     [SerializeField, Min(0)] private int perfectScore = 100;
     [SerializeField, Min(0)] private int goodScore = 50;
@@ -90,6 +91,7 @@ public class ScoreManager : MonoBehaviour
                 resultShown = true;
                 receptorInput.enabled = false;
                 resultScreen.Show(Rank, score, Accuracy, perfectCount, goodCount, missCount, maxCombo);
+                musicManager?.StopMusic();
             }
         }
 

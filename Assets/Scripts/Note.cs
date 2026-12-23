@@ -1,30 +1,47 @@
 using UnityEngine;
 
 [RequireComponent(typeof(SpriteRenderer))]
+[DefaultExecutionOrder(-100)]
 public class Note : MonoBehaviour
 {
-    [SerializeField, Min(0f)] private float noteSpeed = 6f;
+    [SerializeField, Min(0.01f)] private float noteSpeed = 6f;
     [SerializeField, Range(0, 4)] private int laneIndex;
 
-    private SpriteRenderer noteRenderer;
+    private MusicManager musicManager;
+    private double targetTime;
+    private float judgementY;
 
     public int LaneIndex => laneIndex;
 
-    private void Awake()
-    {
-        noteRenderer = GetComponent<SpriteRenderer>();
-    }
+    public float NoteSpeed => noteSpeed;
 
     private void Update()
     {
-        // 화살표가 어느 방향을 향해도 화면 아래쪽으로 이동한다.
-        transform.position += Vector3.down * noteSpeed * Time.deltaTime;
+        if (musicManager == null || !musicManager.IsTimelineRunning)
+        {
+            return;
+        }
+
+        UpdatePosition();
     }
 
-    public void Initialize(int laneIndex, Sprite sprite)
+    private void UpdatePosition()
+    {
+        // 프레임마다 음악 시각으로 위치를 다시 계산해 오차가 누적되지 않게 한다.
+        Vector3 position = transform.position;
+        position.y = judgementY + (float)((targetTime - musicManager.SongPosition) * noteSpeed);
+        transform.position = position;
+    }
+
+    public void Initialize(int laneIndex, Sprite sprite, double targetTime, MusicManager musicManager, float judgementY)
     {
         this.laneIndex = laneIndex;
+        this.targetTime = targetTime;
+        this.musicManager = musicManager;
+        this.judgementY = judgementY;
+        SpriteRenderer noteRenderer = GetComponent<SpriteRenderer>();
         noteRenderer.color = Color.white;
         noteRenderer.sprite = sprite;
+        UpdatePosition();
     }
 }

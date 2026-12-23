@@ -1,0 +1,30 @@
+{
+  "songTitle": "Beethoven Virus",
+  "bpm": 162,
+  "notes": [
+    { "beat": 2, "lane": 0 },
+    { "beat": 2.5, "lane": 1 },
+    { "beat": 3, "lane": 2 },
+    { "beat": 3.5, "lane": 3 },
+    { "beat": 4, "lane": 4 },
+    { "beat": 4.5, "lane": 0 },
+    { "beat": 5, "lane": 1 },
+    { "beat": 5.5, "lane": 2 },
+    { "beat": 6, "lane": 3 },
+    { "beat": 6.5, "lane": 4 },
+    { "beat": 7, "lane": 0 },
+    { "beat": 7.5, "lane": 1 },
+    { "beat": 8, "lane": 2 },
+    { "beat": 8, "lane": 3 },
+    { "beat": 9, "lane": 4 },
+    { "beat": 9.5, "lane": 3 },
+    { "beat": 10, "lane": 2 },
+    { "beat": 11, "lane": 1 },
+    { "beat": 11.5, "lane": 0 },
+    { "beat": 12, "lane": 4 },
+    { "beat": 12, "lane": 0 },
+    { "beat": 13, "lane": 1 },
+    { "beat": 14, "lane": 2 },
+    { "beat": 16, "lane": 3 }
+  ]
+}

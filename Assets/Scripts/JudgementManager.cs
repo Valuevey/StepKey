@@ -13,6 +13,8 @@ public class JudgementManager : MonoBehaviour
 
     private readonly List<Note> activeNotes = new List<Note>();
 
+    public float JudgementY => judgementY;
+
     private void Start()
     {
         if (scoreManager == null)
