@@ -54,5 +54,7 @@ Desktop.ini
 # Copyrighted audio and its Unity metadata (all folders, any case)
 *.[mM][pP]3
 *.[wW][aA][vV]
+*.[oO][gG][gG]
 *.[mM][pP]3.meta
 *.[wW][aA][vV].meta
+*.[oO][gG][gG].meta
