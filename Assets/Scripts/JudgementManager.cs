@@ -72,6 +72,11 @@ public class JudgementManager : MonoBehaviour
 
     private void LateUpdate()
     {
+        if (Time.timeScale == 0f)
+        {
+            return;
+        }
+
         // 노트 이동과 이번 프레임의 입력 처리가 끝난 뒤 놓친 노트를 검사한다.
         for (int i = activeNotes.Count - 1; i >= 0; i--)
         {

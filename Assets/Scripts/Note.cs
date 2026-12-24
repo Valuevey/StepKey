@@ -17,7 +17,7 @@ public class Note : MonoBehaviour
 
     private void Update()
     {
-        if (musicManager == null || !musicManager.IsTimelineRunning)
+        if (musicManager == null || !musicManager.IsTimelineRunning || musicManager.IsPaused)
         {
             return;
         }

@@ -81,7 +81,7 @@ public class NoteSpawner : MonoBehaviour
 
     private void Update()
     {
-        if (!musicManager.IsTimelineRunning)
+        if (!musicManager.IsTimelineRunning || musicManager.IsPaused)
         {
             return;
         }

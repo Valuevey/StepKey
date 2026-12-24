@@ -3,26 +3,44 @@ using UnityEngine.InputSystem;
 
 public class ReceptorInput : MonoBehaviour
 {
+    public enum KeyPreset { Wasd, Arrows, Vbnm }
+
     [SerializeField] private SpriteRenderer[] receptors = new SpriteRenderer[5];
     [SerializeField] private JudgementManager judgementManager;
     [SerializeField] private Color pressedColor = Color.white;
     [SerializeField, Min(0.01f)] private float pressedScale = 1.15f;
 
-    private static readonly Key[] PrimaryKeys =
-    {
-        Key.LeftArrow, Key.DownArrow, Key.Space, Key.UpArrow, Key.RightArrow
-    };
+    private const string PresetPreference = "StepKey.KeyPreset";
 
-    private static readonly Key[] AlternateKeys =
+    private static readonly Key[][] PresetKeys =
     {
-        Key.A, Key.S, Key.Space, Key.W, Key.D
+        new[] { Key.A, Key.S, Key.Space, Key.W, Key.D },
+        new[] { Key.LeftArrow, Key.DownArrow, Key.Space, Key.UpArrow, Key.RightArrow },
+        new[] { Key.V, Key.B, Key.Space, Key.N, Key.M }
     };
 
     private Color[] originalColors;
     private Vector3[] originalScales;
 
+    public KeyPreset CurrentPreset { get; private set; }
+
+    public void SetPreset(KeyPreset preset)
+    {
+        if ((uint)preset >= PresetKeys.Length || preset == CurrentPreset)
+        {
+            return;
+        }
+
+        CurrentPreset = preset;
+        PlayerPrefs.SetInt(PresetPreference, (int)preset);
+        PlayerPrefs.Save();
+    }
+
     private void Awake()
     {
+        int savedPreset = PlayerPrefs.GetInt(PresetPreference, (int)KeyPreset.Wasd);
+        CurrentPreset = (uint)savedPreset < PresetKeys.Length ? (KeyPreset)savedPreset : KeyPreset.Wasd;
+
         if (judgementManager == null)
         {
             Debug.LogError("ReceptorInput에 JudgementManager를 연결해주세요.", this);
@@ -30,7 +48,7 @@ public class ReceptorInput : MonoBehaviour
             return;
         }
 
-        if (receptors == null || receptors.Length != PrimaryKeys.Length)
+        if (receptors == null || receptors.Length != PresetKeys[0].Length)
         {
             Debug.LogError("ReceptorInput에 Receptor 5개를 순서대로 연결해주세요.", this);
             enabled = false;
@@ -61,21 +79,18 @@ public class ReceptorInput : MonoBehaviour
     private void Update()
     {
         Keyboard keyboard = Application.isFocused ? Keyboard.current : null;
+        Key[] keys = PresetKeys[(int)CurrentPreset];
 
         for (int i = 0; i < receptors.Length; i++)
         {
-            // 레인에 연결된 키 중 하나라도 누르면 반응한다. 중앙은 Space만 사용한다.
-            bool isPressed = keyboard != null
-                && (keyboard[PrimaryKeys[i]].isPressed || keyboard[AlternateKeys[i]].isPressed);
+            bool isPressed = keyboard != null && keyboard[keys[i]].isPressed;
             receptors[i].color = isPressed ? pressedColor : originalColors[i];
             receptors[i].transform.localScale = isPressed
                 ? originalScales[i] * pressedScale
                 : originalScales[i];
 
             // 길게 누르는 동안에는 반복 판정하지 않고 새로 누른 순간만 전달한다.
-            bool wasPressed = keyboard != null
-                && (keyboard[PrimaryKeys[i]].wasPressedThisFrame || keyboard[AlternateKeys[i]].wasPressedThisFrame);
-            if (wasPressed)
+            if (keyboard != null && keyboard[keys[i]].wasPressedThisFrame)
             {
                 judgementManager.JudgeLane(i);
             }

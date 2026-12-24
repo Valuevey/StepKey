@@ -44,12 +44,13 @@
 |---|---|
 | [Assets/Scripts/Note.cs](Assets/Scripts/Note.cs) | 음악 시각에 따른 노트 위치와 레인별 Sprite를 관리한다. |
 | [Assets/Scripts/NoteSpawner.cs](Assets/Scripts/NoteSpawner.cs) | JSON 채보를 읽어 음악에 맞춰 노트를 생성하고 판정 관리자에 등록한다. |
-| [Assets/Scripts/ReceptorInput.cs](Assets/Scripts/ReceptorInput.cs) | 방향키·WASD·Space의 5키 판정 틀 반응과 단발 판정 요청을 담당한다. |
+| [Assets/Scripts/ReceptorInput.cs](Assets/Scripts/ReceptorInput.cs) | 저장된 5키 프리셋에 맞춰 판정 틀을 반응시키고 단발 판정을 요청한다. |
 | [Assets/Scripts/JudgementManager.cs](Assets/Scripts/JudgementManager.cs) | 노트 판정·삭제·점수 전달과 Perfect·Good 타격 이펙트 생성을 담당한다. |
 | [Assets/Scripts/ScoreManager.cs](Assets/Scripts/ScoreManager.cs) | 판정 통계와 HUD를 관리하고 마지막 판정 이후 결과 화면을 연다. |
 | [Assets/Scripts/HitEffect.cs](Assets/Scripts/HitEffect.cs) | 판정별 빛·불꽃의 확대·색상·페이드와 수명 종료 삭제를 담당한다. |
 | [Assets/Scripts/ResultScreen.cs](Assets/Scripts/ResultScreen.cs) | 최종 등급·통계를 표시하고 다시하기 버튼으로 현재 씬을 불러온다. |
-| [Assets/Scripts/MusicManager.cs](Assets/Scripts/MusicManager.cs) | DSP 시간 기준으로 음악을 예약·정지하고 현재 음악 위치를 제공한다. |
+| [Assets/Scripts/MusicManager.cs](Assets/Scripts/MusicManager.cs) | DSP 시간 기준으로 음악을 예약·일시정지·재개·정지하고 현재 음악 위치를 제공한다. |
+| [Assets/Scripts/PauseMenu.cs](Assets/Scripts/PauseMenu.cs) | ESC, 일시정지 메뉴와 키 프리셋 설정 화면을 제어한다. |
 | [Assets/Scripts/ChartData.cs](Assets/Scripts/ChartData.cs) | 곡 제목·BPM·노트 배열을 읽는 채보 데이터 형식이다. |
 | [Assets/Scripts/NoteData.cs](Assets/Scripts/NoteData.cs) | 채보의 개별 노트에 필요한 박자와 레인을 저장한다. |
 

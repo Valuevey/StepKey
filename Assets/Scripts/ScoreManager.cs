@@ -83,6 +83,11 @@ public class ScoreManager : MonoBehaviour
 
     private void Update()
     {
+        if (Time.timeScale == 0f)
+        {
+            return;
+        }
+
         if (roundFinished && !resultShown)
         {
             resultRemainingTime -= Time.unscaledDeltaTime;
